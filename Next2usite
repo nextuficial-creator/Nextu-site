@@ -1,0 +1,217 @@
+# Nextu-site
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>next2usitepage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --lime:#C6E853; --navy:#2D2B55; --pink:#FF85B3; --pink-l:#FFB3D1; --sky:#9AD0F5; --paper:#FBFFF0;
+  --font-d:'Fredoka','Trebuchet MS',system-ui,sans-serif;
+  --font-m:'Space Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--navy);font-family:var(--font-d);font-size:17px;line-height:1.5;
+  background:
+    linear-gradient(rgba(120,170,210,.28) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg,rgba(120,170,210,.28) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(135deg,#eaf8b8 0%,#f4ffe0 22%,#eaf5ff 55%,#ffe4ef 100%);
+  background-color:#f4ffe0;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1120px;margin:0 auto}
+.mono{font-family:var(--font-m)}
+
+/* menu */
+.nav{position:sticky;top:12px;z-index:30;margin:12px auto 0;max-width:640px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px 8px 16px;background:rgba(255,255,255,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:2.5px solid var(--navy);border-radius:999px;box-shadow:4px 4px 0 var(--navy)}
+.brand{font-weight:700;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--lime);border:2.5px solid var(--navy)}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.nav .l{display:block;text-decoration:none;font-weight:500;font-size:.92rem;padding:6px 12px;border-radius:999px;transition:background .2s,transform .2s}
+.nav .l:hover{background:var(--lime);transform:translateY(-2px) rotate(-2deg)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--navy);
+  background:var(--lime);border:3px solid var(--navy);border-radius:999px;padding:9px 18px;box-shadow:0 4px 0 var(--navy);
+  transition:transform .15s,box-shadow .15s;text-align:center}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 7px 0 var(--navy)}
+.btn:active{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 var(--navy)}
+.btn.pk{background:var(--pink)}
+
+/* janela do canal */
+.win{background:var(--paper);border:4px solid var(--lime);border-radius:22px;overflow:hidden;
+  box-shadow:6px 6px 0 var(--navy),0 18px 40px rgba(45,43,85,.18)}
+.bar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.dots{display:flex;gap:6px}
+.dots b{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+.dots b:nth-child(1){background:var(--pink)}.dots b:nth-child(2){background:var(--lime)}.dots b:nth-child(3){background:#fff}
+.search{flex:1;min-width:0;font-family:var(--font-m);font-size:.8rem;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.hero{padding:34px 0 8px}
+.channel{max-width:960px;margin:0 auto;animation:rise .6s cubic-bezier(.2,1.2,.4,1) both}
+.banner{height:clamp(90px,16vw,170px);position:relative;overflow:hidden;border-bottom:4px solid var(--navy);
+  background:
+    linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px) 0 0/24px 24px,
+    linear-gradient(110deg,var(--lime),var(--sky) 55%,var(--pink-l))}
+.bb{position:absolute;border:3px solid var(--navy);border-radius:50%;background:var(--pink)}
+.b1{width:70px;height:70px;left:8%;top:-20px;animation:drift 6s ease-in-out infinite}
+.b2{width:46px;height:46px;right:14%;bottom:12px;background:var(--lime);animation:drift 5s -2s ease-in-out infinite}
+.b3{width:90px;height:90px;right:-24px;top:-30px;background:#fff;animation:drift 7s -4s ease-in-out infinite}
+
+.chead{display:flex;align-items:center;gap:clamp(12px,3vw,24px);flex-wrap:wrap;padding:0 clamp(16px,4vw,32px) 18px;margin-top:-38px;position:relative}
+.cav{flex:none;width:clamp(86px,16vw,124px);aspect-ratio:1;border-radius:50%;background:var(--navy);border:5px solid var(--lime);
+  box-shadow:0 0 0 4px #fff,4px 5px 0 4px var(--navy);display:grid;place-items:center;padding:16px;animation:bob 4s ease-in-out infinite}
+.cav img{width:100%;height:auto;display:block}
+.cinfo{flex:1;min-width:200px;padding-top:40px}
+.cinfo h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700;line-height:1.05}
+.cinfo p{font-size:.82rem;margin-top:4px;opacity:.85}
+.sub{margin-top:40px;font-weight:700;font-size:1.1rem;text-decoration:none;color:var(--navy);background:var(--pink);border:3px solid var(--navy);
+  border-radius:999px;padding:11px 26px;box-shadow:0 5px 0 var(--navy);animation:wiggle 3.2s ease-in-out infinite,ring 2.4s infinite}
+.sub:active{transform:translateY(4px)}
+
+.cbody{padding:8px clamp(16px,4vw,32px) 30px;border-top:3px dashed var(--pink-l)}
+.cbody h2{font-size:1.3rem;margin:20px 0 16px}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vid{display:flex;flex-direction:column;gap:6px;text-decoration:none;min-width:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.vid:hover{transform:translateY(-8px) rotate(-1deg)}
+.vid:active{transform:scale(.96)}
+.thumb{aspect-ratio:16/10;border:3px solid var(--navy);border-radius:16px;background:linear-gradient(135deg,var(--c),var(--d));position:relative;
+  display:grid;place-items:center;overflow:hidden;box-shadow:4px 4px 0 var(--navy);margin-bottom:6px;animation:bob 4.6s ease-in-out infinite}
+.vid:nth-child(2) .thumb{animation-delay:-1.5s}.vid:nth-child(3) .thumb{animation-delay:-3s}
+.thumb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 12px,transparent 12px 24px)}
+.tt{position:relative;font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:700;text-shadow:2px 2px 0 rgba(255,255,255,.75);transform:translateY(-6px)}
+.pl{position:absolute;right:12px;bottom:10px;width:46px;height:46px;border-radius:50%;background:var(--navy);display:grid;place-items:center;
+  box-shadow:0 0 0 3px #fff;animation:beat 1.8s ease-in-out infinite}
+.pl svg{width:20px;height:20px;fill:#fff;margin-left:3px}
+.vid h3{font-size:1.05rem;line-height:1.25}
+.vid p{font-size:.88rem;opacity:.8;line-height:1.35}
+.more{display:flex;margin:26px auto 0;width:max-content;max-width:100%;animation:wiggle 3.8s 1s ease-in-out infinite}
+
+/* sobre nós */
+section{padding:56px 0 8px;scroll-margin-top:90px}
+.sec-h{display:flex;justify-content:center;margin-bottom:34px}
+.sec-h h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700;background:var(--lime);border:3px solid var(--navy);border-radius:16px;
+  padding:6px 22px;box-shadow:5px 5px 0 var(--navy);transform:rotate(-1.5deg)}
+.about{position:relative;max-width:820px;margin:0 auto;padding:34px clamp(20px,5vw,44px);background:rgba(255,255,255,.55);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:3px solid rgba(255,255,255,.9);border-radius:26px;
+  box-shadow:0 14px 40px rgba(45,43,85,.14),6px 6px 0 var(--pink-l);transform:rotate(.6deg);animation:rise .8s .15s cubic-bezier(.2,1.2,.4,1) both}
+.tape{position:absolute;width:110px;height:34px;top:-16px;box-shadow:0 2px 6px rgba(0,0,0,.12);
+  background:repeating-linear-gradient(45deg,rgba(198,232,83,.85) 0 10px,rgba(255,255,255,.55) 10px 20px)}
+.tape.a{left:8%;transform:rotate(-6deg)}
+.tape.b{right:8%;transform:rotate(5deg);background:repeating-linear-gradient(45deg,rgba(255,133,179,.8) 0 10px,rgba(255,255,255,.55) 10px 20px)}
+.about p{margin-bottom:14px;max-width:62ch}
+.aboutcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.aboutcta .btn{font-size:1.05rem;padding:12px 24px}
+
+/* rodapé */
+footer{margin-top:70px;padding:28px 20px;text-align:center;background:var(--navy);color:#fff;border-radius:28px;border:4px solid var(--lime);box-shadow:6px 6px 0 var(--pink)}
+footer img{width:120px;height:auto;display:block;margin:0 auto 6px}
+.word{font-size:clamp(2rem,6vw,3rem);font-weight:700;line-height:1;margin:4px 0 12px;text-shadow:3px 3px 0 var(--pink)}
+.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+footer .mono{font-size:.78rem;opacity:.85}
+
+/* animações (rodam sozinhas, sem precisar de mouse) */
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,8px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes rise{from{transform:translateY(18px)}to{transform:none}}
+@keyframes wiggle{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-4deg) scale(1.05)}94%{transform:rotate(4deg) scale(1.05)}}
+@keyframes ring{0%{box-shadow:0 5px 0 var(--navy),0 0 0 0 rgba(255,133,179,.8)}70%,100%{box-shadow:0 5px 0 var(--navy),0 0 0 18px rgba(255,133,179,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+@media (max-width:760px){
+  .vids{grid-template-columns:1fr}
+  .cinfo{padding-top:8px;flex-basis:100%}
+  .chead{margin-top:-44px}
+  .sub{margin-top:0}
+  .cav{width:96px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#top"><i></i>Next2U</a>
+    <ul><li><a class="l" href="#sobre">Sobre</a></li></ul>
+  </nav>
+
+  <!-- 1. Página do canal (primeira coisa que a pessoa vê) -->
+  <header class="hero" id="top">
+    <div class="channel win">
+      <div class="bar"><div class="dots"><b></b><b></b><b></b></div><div class="search">youtube.com/@nextuficial</div></div>
+      <div class="banner" aria-hidden="true"><span class="bb b1"></span><span class="bb b2"></span><span class="bb b3"></span></div>
+
+      <div class="chead">
+        <div class="cav"><img alt="Logo Next2U" src="logo.png" width="816" height="712"></div>
+        <div class="cinfo">
+          <h1>Next2U</h1>
+          <p class="mono">@nextuficial · covers e adaptações em português</p>
+        </div>
+        <a class="sub" target="_blank" rel="noopener" href="https://youtube.com/@nextuficial?si=KdF-oxzoeIT374Vo">▶ Inscreva-se</a>
+      </div>
+
+      <div class="cbody">
+        <h2>Covers mais assistidos</h2>
+        <div class="vids">
+          <a class="vid" style="--c:#FF85B3;--d:#FFB3D1" target="_blank" rel="noopener" href="https://youtube.com/@nextuficial?si=KdF-oxzoeIT374Vo">
+            <div class="thumb"><span class="tt">Pop Off</span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>
+            <h3>Pop Off (Adaptação PT-BR)</h3>
+            <p>“É um desastre, mas com contraste faz uma pose pra entregar close”</p>
+          </a>
+          <a class="vid" style="--c:#C6E853;--d:#E6F6A8" target="_blank" rel="noopener" href="https://youtube.com/@nextuficial?si=KdF-oxzoeIT374Vo">
+            <div class="thumb"><span class="tt">Neon</span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>
+            <h3>Neon (A2O LITE)</h3>
+            <p>“Aceite o nosso convite, N2U lite...”</p>
+          </a>
+          <a class="vid" style="--c:#9AD0F5;--d:#D3EBFB" target="_blank" rel="noopener" href="https://youtube.com/@nextuficial?si=KdF-oxzoeIT374Vo">
+            <div class="thumb"><span class="tt">Animal</span><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>
+            <h3>Animal (Adaptação PT-BR)</h3>
+            <p>“Eu vejo que você é especial, tem instinto de animal”</p>
+          </a>
+        </div>
+        <a class="btn more" target="_blank" rel="noopener" href="https://youtube.com/@nextuficial?si=KdF-oxzoeIT374Vo">Ver todos os vídeos no YouTube ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Sobre nós, já com os botões do YouTube -->
+  <section id="sobre">
+    <div class="sec-h"><h2>Sobre nós</h2></div>
+    <div class="about">
+      <span class="tape a"></span><span class="tape b"></span>
+      <p>A gente é o <strong>Next2U</strong>. Pegamos músicas de K-Pop e de pop que a gente curte e fazemos versões em português, com a letra adaptada pra você cantar junto.</p>
+      <p>Cada cover sai com visual próprio e tudo fica no nosso canal do YouTube. É só entrar, apertar o play e cantar.</p>
+      <div class="aboutcta">
+        <a class="btn pk" target="_blank" rel="noopener" href="https://youtube.com/@nextuficial?si=KdF-oxzoeIT374Vo">▶ Assistir no YouTube</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://youtube.com/@nextuficial?si=KdF-oxzoeIT374Vo">Inscreva-se no canal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Rodapé -->
+  <footer>
+    <img alt="Logo Next2U" width="816" height="712" src="logo.png">
+    <div class="word">Next2U</div>
+    <div class="links">
+      <a class="btn" target="_blank" rel="noopener" href="https://youtube.com/@nextuficial?si=KdF-oxzoeIT374Vo">YouTube @nextuficial</a>
+      <a class="btn pk" target="_blank" rel="noopener" href="https://instagram.com/next2uficial">Instagram @next2uficial</a>
+    </div>
+    <p class="mono">© New Era · Next2U</p>
+  </footer>
+
+</div>
+</body>
+</html>
